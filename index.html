@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Camiseta oficial del programa Fábrica de Líderes Región 4. Visualízala en 3D y Realidad Aumentada." />
+    <title>Camiseta Oficial – Fábrica de Líderes R4</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&family=Barlow:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Model-Viewer (módulo ES — se carga en diferido automáticamente) -->
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+
+<body>
+
+    <!-- ══ HEADER ══ -->
+    <header>
+        <div class="logo-wrap">
+            <img class="logo-img" src="fl@16x-8.png" alt="Fábrica de Líderes logo" width="48" height="48" />
+            <div class="logo-text">
+                Fábrica de Líderes
+                <span>Región 4 · Oficial</span>
+            </div>
+        </div>
+        <div class="badge">Edición Oficial</div>
+    </header>
+
+    <!-- ══ MAIN ══ -->
+    <main>
+
+        <!-- VIEWER PANEL -->
+        <div class="viewer-panel">
+            <div class="viewer-label">Vista 3D interactiva — arrastra para rotar</div>
+
+            <!--
+        model-viewer: se muestra si el GLB carga OK.
+        Si falla, main.js lo oculta y muestra el placeholder.
+      -->
+            <model-viewer
+                id="shirt-viewer"
+                src="flShirt.glb"
+                alt="Camiseta Oficial Fábrica de Líderes R4"
+                ar
+                ar-modes="scene-viewer webxr quick-look"
+                ar-scale="auto"
+                ar-placement="floor"
+                camera-controls
+                autoplay
+                shadow-intensity="1"
+                shadow-softness="0.8"
+                exposure="1.0"
+                environment-image="neutral"
+                camera-orbit="0deg 80deg auto"
+                field-of-view="45deg"
+                min-camera-orbit="auto auto 0.8m"
+                max-camera-orbit="auto auto 8m"
+                interaction-prompt="auto"
+                loading="eager"
+            >
+                <!-- Slot AR nativo oculto — usamos nuestro propio botón -->
+                <button slot="ar-button" style="display:none;" aria-hidden="true"></button>
+            </model-viewer>
+
+            <!-- Placeholder que se muestra cuando el GLB no está disponible -->
+            <div class="model-placeholder" id="model-placeholder" style="display:none;"
+                aria-label="Vista 3D no disponible">
+                <div class="model-placeholder-icon">👕</div>
+                <div class="model-placeholder-text">
+                    Modelo 3D no disponible<br>
+                    <small>Coloca <strong>flShirt.glb</strong> en esta carpeta para activarlo</small>
+                </div>
+            </div>
+
+            <div class="drag-hint">Toca y arrastra para girar el modelo</div>
+        </div>
+
+        <!-- SIDE PANEL -->
+        <div class="side-panel">
+
+            <div>
+                <div class="product-eyebrow">Colección 2025</div>
+                <h1 class="product-title">
+                    Camiseta<br>
+                    <em>Oficial FL</em><br>
+                    R4
+                </h1>
+            </div>
+
+            <div class="divider" role="separator"></div>
+
+            <!-- Specs -->
+            <div class="specs">
+                <div class="spec-card">
+                    <div class="spec-label">Programa</div>
+                    <div class="spec-value">Fábrica de Líderes</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-label">Región</div>
+                    <div class="spec-value">Región 4 · Lima</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-label">Colores</div>
+                    <div class="spec-value color-dots">
+                        <span class="color-dot" style="background:#1a2d5a;" title="Navy"></span>
+                        <span class="color-dot" style="background:#f47920;" title="Naranja"></span>
+                        Oficial
+                    </div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-label">Formato</div>
+                    <div class="spec-value">3D + AR</div>
+                </div>
+            </div>
+
+            <!-- Descripción -->
+            <p class="desc">
+                La camiseta oficial del programa
+                <strong>Fábrica de Líderes Región 4</strong>.
+                Visualízala en 3D desde cualquier ángulo o usa la
+                <strong style="color:var(--orange)">Realidad Aumentada</strong>
+                para verla en tu espacio real antes de recibirla.
+            </p>
+
+            <!-- Botones -->
+            <div class="ar-btn-wrap">
+                <button class="btn-ar" id="btn-ar-main" type="button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" />
+                        <circle cx="16.5" cy="16.5" r="4.5" />
+                        <path d="m22 22-3.5-3.5" />
+                    </svg>
+                    Ver en Realidad Aumentada
+                </button>
+
+                <button class="btn-secondary" id="btn-reset" type="button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                    </svg>
+                    Resetear vista
+                </button>
+
+                <p class="ar-note">
+                    📱 AR disponible en Android (Chrome) e iOS (Safari).<br>
+                    Apunta con la cámara a una superficie plana.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- JS (defer → se ejecuta tras parsear el DOM) -->
+    <script src="main.js" defer></script>
+
+</body>
+
+</html>
